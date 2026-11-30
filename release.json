@@ -1,9 +1,9 @@
 {
-  "version": "1.26.2",
-  "publicada": "2026-11-27T23:18:58Z",
+  "version": "1.27.0",
+  "publicada": "2026-11-30T12:11:38Z",
   "bytes": 70281873,
-  "sha256": "b038d646ed33a2a96e4f3eb5ea6e443eef3ff0a9fb310d931faf68e4ea783e19",
-  "apk": "https://github.com/DiceaDev/drivepass/releases/download/v1.26.2/DrivePass-1.26.2.apk",
-  "notas": "https://github.com/DiceaDev/drivepass/releases/tag/v1.26.2",
+  "sha256": "2cf0fc03f7910d154687ab9fb910a46b3df1366b86f23488f373995c41805b86",
+  "apk": "https://github.com/DiceaDev/drivepass/releases/download/v1.27.0/DrivePass-1.27.0.apk",
+  "notas": "https://github.com/DiceaDev/drivepass/releases/tag/v1.27.0",
   "certificado": "e8be4c848c6d4657ac655700842726e5f12d813c7c26dab7e03f096b593d4851"
 }
