@@ -19,6 +19,13 @@ La versión, la fecha, el tamaño, la huella SHA-256 y los enlaces del APK que m
 
 Huella SHA-256 del certificado de firma: `E8:BE:4C:84:8C:6D:46:57:AC:65:57:00:84:27:26:E5:F1:2D:81:3C:7C:26:DA:B7:E0:3F:09:6B:59:3D:48:51` (C=CL, O=DiceaDev, CN=DrivePass). Si algún día cambia la llave de firma, hay que actualizar `CERTIFICADO_ESPERADO` a propósito.
 
+## Portada animada
+
+`index.html` abre con una portada que se anima según el scroll (sección `#portada`): baja un documento, un vehículo de ejemplo recorre la ruta, los documentos se apilan, el aviso de vencimiento cuenta los días y un QR de muestra se valida. Está hecha solo con HTML, CSS y JavaScript propios, sin librerías ni recursos externos, y usa un vehículo de ejemplo.
+
+- Solo se muestra con JavaScript y sin «reducir movimiento»; en otro caso la página parte directamente en el hero (`#inicio`). Incluye un enlace «Saltar animación».
+- Su código vive en el `<script>` principal: tras editarlo, `python3 scripts/revisar-csp.py --escribir`.
+
 ## Privacidad de la web
 
 La página no carga nada de otros sitios: Inter se sirve desde `fuentes/` (licencia SIL OFL en `fuentes/LICENCIA-Inter.txt`), y no hay cookies ni analítica. Una política de seguridad de contenido (CSP) en cada página lo hace cumplir.

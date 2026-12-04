@@ -2,7 +2,7 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xGSYiWAtXpbsSRoE8J/HzAYsMLW3q2seViVI+hrT59o='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WA4hMGRpjhBsjls8R7qa+LCgEEKcSgjygx1j6gmOiI4='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DrivePass: documentos de tu vehículo, sin internet</title>
 <meta name="description" content="Permiso de circulación, SOAP, revisión técnica y padrón en tu Android, con avisos de vencimiento, Modo control con QR e historial de mantenciones. Sin cuenta, sin servidores y sin internet. Gratis.">
@@ -519,6 +519,61 @@
   .papeles, .pieza, .caso, .caja-descarga { border-radius: 20px; }
   .etiqueta { letter-spacing: 0.1em; font-weight: 600; }
   h2 { letter-spacing: -0.03em; }
+  /* ---------- Portada animada con el scroll ---------- */
+  .portada { display: none; }
+  .js .portada { display: block; position: relative; height: 560vh; padding: 0; background: var(--navy); color: var(--blanco); }
+  .portada-saltar { position: absolute; top: 12px; right: 16px; z-index: 5; font-size: 0.82rem; color: var(--texto-oscuro-2); border: 1px solid var(--navy-linea); border-radius: 999px; padding: 6px 14px; text-decoration: none; background: rgba(16, 25, 35, 0.8); }
+  .portada-saltar:hover, .portada-saltar:focus-visible { color: var(--blanco); border-color: var(--menta); }
+  .portada-escena { position: sticky; top: 64px; height: calc(100vh - 64px); height: calc(100svh - 64px); overflow: hidden; background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%); }
+  .pc-barra { position: absolute; left: 0; top: 0; height: 3px; width: 0; background: var(--menta); z-index: 4; }
+  .pc-cap { position: absolute; inset: 0; opacity: 0; pointer-events: none; will-change: opacity; }
+  .pc-texto { position: absolute; top: clamp(28px, 6vh, 64px); left: 0; right: 0; padding-inline: clamp(20px, 6vw, 72px); max-width: 760px; margin-inline: auto; opacity: 0; }
+  .pc-texto h2 { font-size: clamp(1.9rem, 6.4vw, 3.4rem); font-weight: 800; line-height: 1.05; color: var(--blanco); margin-top: 8px; }
+  .pc-texto p { margin-top: 10px; max-width: 34ch; }
+  /* 1 · carga que baja */
+  .pc-gancho { position: absolute; left: 50%; top: 0; width: 2px; background: #3a4d66; transform: translateX(-50%); }
+  .pc-carga { position: absolute; left: 50%; top: 0; width: 140px; height: 176px; margin-left: -70px; border-radius: 20px; background: linear-gradient(160deg, #1f3347, var(--navy-2)); border: 1px solid var(--navy-linea); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; will-change: transform; }
+  .pc-carga .icono { width: 56px; height: 56px; stroke: var(--menta); }
+  .pc-carga span { font-size: 0.7rem; letter-spacing: 0.12em; color: var(--texto-oscuro-2); }
+  .pc-marca { position: absolute; left: 0; right: 0; top: 46%; text-align: center; opacity: 0; padding-inline: 20px; }
+  .pc-titulo { font-size: clamp(2.8rem, 13vw, 6.5rem); font-weight: 900; letter-spacing: -0.045em; line-height: 1; color: var(--blanco) !important; }
+  .pc-titulo em { font-style: normal; color: var(--menta); }
+  .pc-marca p + p { margin-top: 10px; font-size: clamp(0.95rem, 3.6vw, 1.25rem); }
+  /* 2 · ruta */
+  .pc-colinas { position: absolute; left: -10%; width: 120%; bottom: 34%; height: 22%; will-change: transform; }
+  .pc-ruta { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: #0c141c; border-top: 2px solid var(--navy-linea); overflow: hidden; }
+  .pc-rayas { position: absolute; top: 48%; left: 0; width: 200%; height: 6px; background: repeating-linear-gradient(90deg, #476079 0 60px, transparent 60px 140px); will-change: transform; }
+  .pc-auto { position: absolute; left: 50%; bottom: calc(34% - 6px); width: min(330px, 78vw); transform: translateX(-50%); }
+  .pc-nota { position: absolute; left: 0; right: 0; bottom: 20%; text-align: center; font-size: 0.72rem; letter-spacing: 0.14em; }
+  /* 3 · torre */
+  .pc-torre { position: absolute; left: 50%; bottom: 9%; width: min(320px, 80vw); height: 58%; transform: translateX(-50%); }
+  .pc-doc { position: absolute; left: 0; right: 0; height: 15.5%; border-radius: 14px; background: linear-gradient(90deg, #1a2b3c, #203549); border: 1px solid #2f4760; display: flex; align-items: center; gap: 12px; padding-inline: 14px; font-size: 0.92rem; font-weight: 600; color: var(--blanco); opacity: 0; will-change: transform, opacity; }
+  .pc-doc .icono { width: 28px; height: 28px; padding: 5px; border-radius: 8px; background: var(--petroleo); stroke: var(--menta); flex: none; }
+  .pc-doc small { margin-left: auto; font-size: 0.68rem; font-weight: 700; color: var(--menta); letter-spacing: 0.06em; }
+  .pc-cuenta { position: absolute; right: clamp(20px, 6vw, 72px); top: 28%; text-align: right; font-size: clamp(2.8rem, 12vw, 5.5rem); font-weight: 900; color: var(--menta); line-height: 1; font-variant-numeric: tabular-nums; }
+  .pc-cuenta small { display: block; font-size: 0.7rem; letter-spacing: 0.14em; color: var(--texto-oscuro-2); font-weight: 600; margin-top: 6px; }
+  /* 4 · avisos */
+  .pc-anillo { position: absolute; left: 50%; top: 55%; width: min(240px, 60vw, 34svh); height: min(240px, 60vw, 34svh); transform: translate(-50%, -50%); }
+  .pc-anillo svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .pc-dias { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .pc-dias b { font-size: clamp(3.4rem, 15vw, 5.2rem); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+  .pc-dias span { font-size: 0.68rem; letter-spacing: 0.14em; color: var(--texto-oscuro-2); }
+  .pc-aviso { position: absolute; left: 50%; bottom: 4%; width: min(330px, 86vw); transform: translateX(-50%); background: var(--navy-2); border: 1px solid var(--navy-linea); border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; font-size: 0.85rem; opacity: 0; will-change: transform, opacity; }
+  .pc-aviso .icono { width: 26px; height: 26px; stroke: var(--menta); flex: none; }
+  .pc-aviso b { display: block; color: var(--blanco); font-size: 0.92rem; }
+  .pc-aviso span { color: var(--texto-oscuro-2); }
+  /* 5 · QR */
+  .pc-qrcaja { position: absolute; left: 50%; top: 38%; width: min(230px, 58vw); height: min(230px, 58vw); transform: translate(-50%, -50%); background: #fff; border-radius: 20px; padding: 14px; box-shadow: 0 20px 60px rgba(127, 209, 189, 0.28); }
+  .pc-qr { display: grid; grid-template-columns: repeat(21, 1fr); width: 100%; height: 100%; }
+  .pc-qr i { display: block; }
+  .pc-qr i.on { background: #101923; }
+  .pc-barrido { position: absolute; left: 8px; right: 8px; top: 0; height: 3px; background: var(--petroleo); box-shadow: 0 0 18px 4px rgba(21, 94, 82, 0.8); border-radius: 3px; opacity: 0; }
+  .pc-ok { position: absolute; left: 50%; top: 38%; width: 84px; height: 84px; border-radius: 50%; background: var(--menta); display: grid; place-items: center; transform: translate(-50%, -50%) scale(0); box-shadow: 0 10px 40px rgba(127, 209, 189, 0.5); }
+  .pc-ok svg { width: 42px; height: 42px; }
+  .pc-cierre { position: absolute; left: 0; right: 0; top: 62%; text-align: center; padding-inline: 22px; opacity: 0; }
+  .pc-cierre h2 { font-size: clamp(1.9rem, 7vw, 3.2rem); font-weight: 900; color: var(--blanco); max-width: none; margin-inline: auto; }
+  .pc-cierre p { margin: 10px auto 0; max-width: none; }
+  @media (prefers-reduced-motion: reduce) { .js .portada { display: none; } }
 </style>
 </head>
 <body>
@@ -579,8 +634,64 @@
 
 <main id="principal">
 
+  <!-- 00 · Portada animada con el scroll (solo con JavaScript y sin movimiento reducido) -->
+  <section class="portada" id="portada" aria-label="Recorrido animado de DrivePass">
+    <a class="portada-saltar" href="#inicio">Saltar animación</a>
+    <div class="portada-escena" id="pc-escena" aria-hidden="true">
+      <div class="pc-barra" id="pc-barra"></div>
+
+      <div class="pc-cap" id="pc1">
+        <div class="pc-gancho" id="pc-gancho"></div>
+        <div class="pc-carga" id="pc-carga"><svg class="icono"><use href="#i-licencia"/></svg><span>LICENCIA</span></div>
+        <div class="pc-marca" id="pc-marca"><p class="pc-titulo">Drive<em>Pass</em></p><p>Tu documentación, siempre contigo</p></div>
+      </div>
+
+      <div class="pc-cap" id="pc2">
+        <svg class="pc-colinas" id="pc-colinas" viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 160V90Q150 20 300 80T600 70T900 90T1200 60V160Z" fill="#162231"/><path d="M0 160V120Q200 70 380 110T760 100T1200 110V160Z" fill="#121d2a"/></svg>
+        <div class="pc-ruta"><div class="pc-rayas" id="pc-rayas"></div></div>
+        <svg class="pc-auto" viewBox="0 0 330 110" fill="none">
+          <path d="M12 78c0-10 6-16 18-18l36-8 36-26c6-4 12-6 20-6h72c10 0 18 3 26 10l30 22 38 6c14 2 22 10 22 20v6c0 4-3 7-7 7h-22" stroke="#7FD1BD" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M12 78v13c0 4 3 7 7 7h24M110 98h108" stroke="#7FD1BD" stroke-width="3" stroke-linecap="round"/>
+          <path d="M92 52l24-18c4-3 8-4 13-4h34v26zM176 30h22c6 0 10 2 14 6l20 16h-56z" fill="#155E52" fill-opacity=".55" stroke="#7FD1BD" stroke-width="2"/>
+          <g id="pc-r1"><circle cx="76" cy="98" r="22" fill="#101923" stroke="#7FD1BD" stroke-width="3"/><path d="M76 82v32M60 98h32M65 87l22 22M87 87l-22 22" stroke="#7FD1BD" stroke-width="2"/></g>
+          <g id="pc-r2"><circle cx="252" cy="98" r="22" fill="#101923" stroke="#7FD1BD" stroke-width="3"/><path d="M252 82v32M236 98h32M241 87l22 22M263 87l-22 22" stroke="#7FD1BD" stroke-width="2"/></g>
+        </svg>
+        <p class="pc-nota">VEHÍCULO DE EJEMPLO</p>
+        <div class="pc-texto" id="pt2"><span class="etiqueta">Control en ruta</span><h2>Todo a la mano cuando te lo piden.</h2><p>Sin buscar papeles ni fotos en la galería.</p></div>
+      </div>
+
+      <div class="pc-cap" id="pc3">
+        <div class="pc-texto" id="pt3"><span class="etiqueta">Documentación</span><h2>Seis documentos.<br>Un solo lugar.</h2></div>
+        <div class="pc-cuenta"><span id="pc-n">0</span><small>DOCUMENTOS</small></div>
+        <div class="pc-torre" id="pc-torre">
+          <div class="pc-doc"><svg class="icono"><use href="#i-licencia"/></svg>Cédula de identidad<small>VIGENTE</small></div>
+          <div class="pc-doc"><svg class="icono"><use href="#i-licencia"/></svg>Licencia de conducir<small>VIGENTE</small></div>
+          <div class="pc-doc"><svg class="icono"><use href="#i-archivo"/></svg>Padrón del vehículo<small>VIGENTE</small></div>
+          <div class="pc-doc"><svg class="icono"><use href="#i-escudo"/></svg>SOAP<small>VIGENTE</small></div>
+          <div class="pc-doc"><svg class="icono"><use href="#i-certificado"/></svg>Revisión técnica<small>VIGENTE</small></div>
+          <div class="pc-doc"><svg class="icono"><use href="#i-recibo"/></svg>Permiso de circulación<small>VIGENTE</small></div>
+        </div>
+      </div>
+
+      <div class="pc-cap" id="pc4">
+        <div class="pc-texto" id="pt4"><span class="etiqueta">Avisos de vencimiento</span><h2>Te avisamos antes de que venza.</h2></div>
+        <div class="pc-anillo">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#26364a" stroke-width="6"/><circle id="pc-arco" cx="50" cy="50" r="44" fill="none" stroke="#7FD1BD" stroke-width="6" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg>
+          <div class="pc-dias"><div><b id="pc-dias">30</b><br><span>DÍAS PARA SU VENCIMIENTO</span></div></div>
+        </div>
+        <div class="pc-aviso" id="pc-aviso"><svg class="icono"><use href="#i-campana"/></svg><div><b>Revisión técnica</b><span>Vence en 30 días · agéndala</span></div></div>
+      </div>
+
+      <div class="pc-cap" id="pc5">
+        <div class="pc-qrcaja" id="pc-qrcaja"><div class="pc-qr" id="pc-qr"></div><div class="pc-barrido" id="pc-barrido"></div></div>
+        <div class="pc-ok" id="pc-ok"><svg viewBox="0 0 24 24" fill="none" stroke="#101923" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <div class="pc-cierre" id="pc-cierre"><h2>Documentación validada.</h2><p>Datos solo en tu teléfono. Nada en internet.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 01 · Hero -->
-  <section class="hero oscura">
+  <section class="hero oscura" id="inicio">
     <div class="contenedor">
       <div class="hero-texto">
         <h1 class="entra">Todo lo de tu vehículo. <span>Sin buscar nada.</span></h1>
@@ -1013,6 +1124,7 @@
     </div>
     <div class="abajo">
       <span>© <span id="anio">2026</span> DrivePass. Hecho en Chile.</span>
+      <span>by DDI Chile</span>
       <span>No es una app oficial del Estado de Chile.</span>
     </div>
   </div>
@@ -1169,6 +1281,104 @@
       if (Math.abs(dx) > 40) ir(actual + (dx < 0 ? 1 : -1));
     });
     window.addEventListener('pointercancel', function () { inicioX = null; });
+  })();
+  // Portada animada con el scroll: todo se calcula desde la posición del scroll, sin librerías ni datos externos.
+  // Con movimiento reducido o sin JavaScript la portada no se muestra (ver CSS) y la página empieza en el hero.
+  (function () {
+    var portada = document.getElementById('portada');
+    if (!portada || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function $(id) { return document.getElementById(id); }
+    function lim(v, a, b) { return Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, v)); }
+    function seg(p, a, b) { return lim((p - a) / (b - a)); }
+    function suave(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+    function ver(el, p, a, b, f) { var o = Math.min(seg(p, a, a + f), 1 - seg(p, b - f, b)); el.style.opacity = o; }
+
+    var torre = $('pc-torre'), docs = Array.prototype.slice.call(torre.children);
+    docs.forEach(function (d, i) { d.style.bottom = (i * 16.5) + '%'; });
+
+    // Código QR de muestra (decorativo, no contiene datos).
+    var qr = $('pc-qr'), semilla = 7, k, x, y;
+    function azar() { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; }
+    function ojo(x, y) {
+      var o = [[0, 0], [14, 0], [0, 14]], i, dx, dy;
+      for (i = 0; i < 3; i++) {
+        dx = x - o[i][0]; dy = y - o[i][1];
+        if (dx >= 0 && dy >= 0 && dx <= 6 && dy <= 6) return dx === 0 || dy === 0 || dx === 6 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4);
+      }
+      if ((x === 7 || y === 7) && ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12))) return false;
+      return null;
+    }
+    for (y = 0; y < 21; y++) for (x = 0; x < 21; x++) {
+      k = document.createElement('i'); var f = ojo(x, y);
+      if (f === true || (f === null && azar() > 0.52)) k.className = 'on';
+      qr.appendChild(k);
+    }
+
+    var r1 = $('pc-r1'), r2 = $('pc-r2'), pendiente = false;
+    r1.style.transformOrigin = '76px 98px'; r2.style.transformOrigin = '252px 98px';
+
+    function dibujar() {
+      pendiente = false;
+      var r = portada.getBoundingClientRect(), H = innerHeight;
+      var max = portada.offsetHeight - $('pc-escena').offsetHeight;
+      var tope = parseFloat(getComputedStyle($('pc-escena')).top) || 0;
+      var p = lim((tope - r.top) / Math.max(1, max - tope)), alto = $('pc-escena').offsetHeight;
+      $('pc-barra').style.width = (p * 100) + '%';
+
+      // 1 · cae la carga y aparece la marca
+      ver($('pc1'), p, -1, 0.17, 0.03);
+      var a = suave(seg(p, 0, 0.07)), y1 = -200 + a * (alto * 0.2 + 200) + suave(seg(p, 0.07, 0.15)) * alto * 0.9;
+      $('pc-gancho').style.height = Math.max(0, y1) + 'px';
+      $('pc-carga').style.transform = 'translateY(' + y1 + 'px)';
+      $('pc-carga').style.opacity = 1 - seg(p, 0.1, 0.15);
+      $('pc-marca').style.opacity = seg(p, 0.05, 0.1) * (1 - seg(p, 0.14, 0.17));
+
+      // 2 · el vehículo en ruta
+      ver($('pc2'), p, 0.15, 0.42, 0.04);
+      var t2 = seg(p, 0.17, 0.40);
+      $('pc-rayas').style.transform = 'translateX(' + (-t2 * 1400) + 'px)';
+      $('pc-colinas').style.transform = 'translateX(' + (-t2 * 180) + 'px)';
+      r1.style.transform = r2.style.transform = 'rotate(' + (t2 * 1500) + 'deg)';
+      $('pt2').style.opacity = seg(p, 0.19, 0.24);
+
+      // 3 · los documentos se apilan
+      ver($('pc3'), p, 0.40, 0.68, 0.04);
+      var t3 = seg(p, 0.42, 0.62);
+      $('pc-n').textContent = Math.min(6, Math.floor(t3 * 6.0001));
+      docs.forEach(function (d, i) {
+        var s = suave(seg(t3, i / 6, (i + 1) / 6));
+        d.style.transform = 'translateY(' + ((1 - s) * -140) + 'px) scale(' + (0.92 + 0.08 * s) + ')';
+        d.style.opacity = s;
+      });
+      $('pt3').style.opacity = seg(p, 0.42, 0.46);
+
+      // 4 · avisos de vencimiento
+      ver($('pc4'), p, 0.66, 0.86, 0.04);
+      var t4 = seg(p, 0.69, 0.80), dv = Math.round(30 - t4 * 23);
+      $('pc-dias').textContent = dv;
+      $('pc-arco').style.strokeDashoffset = 276.46 * t4 * 0.77;
+      $('pc-arco').style.stroke = dv <= 10 ? '#F2B45A' : '#7FD1BD';
+      var av = seg(p, 0.74, 0.79);
+      $('pc-aviso').style.opacity = av;
+      $('pc-aviso').style.transform = 'translateX(-50%) translateY(' + ((1 - av) * 30) + 'px)';
+      $('pt4').style.opacity = seg(p, 0.68, 0.72);
+
+      // 5 · QR validado
+      ver($('pc5'), p, 0.84, 1.2, 0.04);
+      var sc = seg(p, 0.87, 0.93), ok = suave(seg(p, 0.93, 0.96));
+      $('pc-barrido').style.top = 'calc(' + (sc * 100) + '% - 3px)';
+      $('pc-barrido').style.opacity = sc > 0 && sc < 1 ? 1 : 0;
+      $('pc-ok').style.transform = 'translate(-50%, -50%) scale(' + ok + ')';
+      $('pc-qrcaja').style.opacity = 1 - ok * 0.85;
+      $('pc-qrcaja').style.transform = 'translate(-50%, -50%) scale(' + (1 - ok * 0.08) + ')';
+      var ci = seg(p, 0.94, 0.98);
+      $('pc-cierre').style.opacity = ci;
+      $('pc-cierre').style.transform = 'translateY(' + ((1 - ci) * 20) + 'px)';
+    }
+    function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(dibujar); } }
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', pedir);
+    dibujar();
   })();
 </script>
 </body>
