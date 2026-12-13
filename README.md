@@ -28,7 +28,7 @@ Huella SHA-256 del certificado de firma: `E8:BE:4C:84:8C:6D:46:57:AC:65:57:00:84
 
 ## Privacidad de la web
 
-La página no carga nada de otros sitios: Inter se sirve desde `fuentes/` (licencia SIL OFL en `fuentes/LICENCIA-Inter.txt`), y no hay cookies ni analítica. Una política de seguridad de contenido (CSP) en cada página lo hace cumplir.
+La página no carga nada de otros sitios: Inter (texto) y Overpass (títulos y cifras, la misma letra de la app) se sirven desde `fuentes/` (licencias SIL OFL en `fuentes/LICENCIA-Inter.txt` y `fuentes/LICENCIA-Overpass.txt`), y no hay cookies ni analítica. Una política de seguridad de contenido (CSP) en cada página lo hace cumplir.
 
 - La CSP solo deja ejecutar los scripts cuyo hash aparece en ella. **Después de editar cualquier `<script>`**, ejecuta `python3 scripts/revisar-csp.py --escribir`. El flujo de GitHub Actions falla si la CSP no calza.
 - Para saber cuántas veces se descarga cada versión, sin rastrear a nadie: `python3 scripts/descargas.py` (usa el contador público de GitHub).
