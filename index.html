@@ -28,6 +28,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/overpass-latin-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="capturas/inicio.webp" imagesrcset="capturas/inicio-360.webp 360w, capturas/inicio.webp 720w" imagesizes="(max-width: 500px) 78vw, 380px" type="image/webp">
 <script type="application/ld+json">
 {
@@ -50,6 +51,10 @@
 <style>
   /* Inter (SIL Open Font License, ver fuentes/LICENCIA-Inter.txt), servida desde este mismo sitio. */
   @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fuentes/inter-latin.woff2") format("woff2"); }
+  /* Overpass (SIL Open Font License, ver fuentes/LICENCIA-Overpass.txt): la letra de los títulos de la app, nacida de la señalética vial.
+     Sin el punto medio (·), que en Overpass no tiene ancho: la patente lo toma de Inter. */
+  @font-face { font-family: "Overpass"; font-style: normal; font-weight: 700; font-display: swap; src: url("fuentes/overpass-latin-700.woff2") format("woff2"); }
+  @font-face { font-family: "Overpass"; font-style: normal; font-weight: 800 900; font-display: swap; src: url("fuentes/overpass-latin-800.woff2") format("woff2"); }
   :root {
     --navy: #101923;
     --navy-2: #172331;
@@ -71,6 +76,7 @@
     --vencido: #A8261D;
     --vencido-fondo: #FCE4E1;
     --fuente: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fuente-vial: "Overpass", var(--fuente);
     --ancho: 1160px;
     --curva: cubic-bezier(.2, .8, .2, 1);
   }
@@ -87,7 +93,7 @@
   p { margin: 0; }
   ul, ol { margin: 0; padding: 0; list-style: none; }
   section { padding-block: clamp(80px, 11vw, 140px); scroll-margin-top: 64px; }
-  .etiqueta { display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--petroleo); margin-bottom: 18px; }
+  .etiqueta { display: inline-block; font-size: 0.95rem; font-weight: 600; color: var(--petroleo); margin-bottom: 14px; }
   .bajada { color: var(--texto-2); font-size: clamp(1.05rem, 1.6vw, 1.2rem); max-width: 54ch; margin-top: 20px; }
   .oscura { background: var(--navy); color: var(--blanco); }
   .oscura .bajada, .oscura p { color: var(--texto-oscuro-2); }
@@ -161,7 +167,7 @@
   .hero-visual .telefono { --ancho-tel: min(380px, 78vw); margin-bottom: -110px; z-index: 1; }
   .hero-visual .tel-atras { position: absolute; --ancho-tel: 300px; left: calc(50% + 24px); bottom: -40px; transform: rotate(6deg); transform-origin: bottom left; opacity: 0.55; z-index: 0; animation: subir 1s 0.5s var(--curva) both; }
   @media (max-width: 1100px) { .hero-visual .tel-atras { display: none; } }
-  .hero .boton-principal { min-height: 56px; padding: 0 28px; font-size: 1.05rem; box-shadow: 0 10px 30px -12px rgba(127, 209, 189, 0.55); }
+  .hero .boton-principal { min-height: 56px; padding: 0 28px; font-size: 1.05rem; }
   .flotante { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: rgba(23, 35, 49, 0.88); border: 1px solid var(--navy-linea); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 0.85rem; color: var(--blanco); white-space: nowrap; }
   .flotante small { display: block; color: var(--texto-oscuro-2); font-size: 0.75rem; }
   .flotante .icono { color: var(--menta); }
@@ -186,10 +192,7 @@
   .flotante { animation: subir 0.7s var(--curva) both; }
   .flotante.f1 { animation-delay: 0.8s; } .flotante.f2 { animation-delay: 1s; }
 
-  /* Aparición al hacer scroll (solo si hay JavaScript) */
-  .js .revelar { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--curva), transform 0.8s var(--curva); }
-  .js .revelar.visible { opacity: 1; transform: none; }
-  .js .revelar.r2 { transition-delay: 0.1s; } .js .revelar.r3 { transition-delay: 0.2s; }
+  /* Las secciones se muestran tal cual, sin aparecer al hacer scroll: la animación de la página es la portada. */
 
   /* ---------- 02 El problema ---------- */
   .problema h2 { max-width: 20ch; }
@@ -517,8 +520,15 @@
   .boton { padding-inline: 28px; }
   .nav .boton { padding-inline: 20px; }
   .papeles, .pieza, .caso, .caja-descarga { border-radius: 20px; }
-  .etiqueta { letter-spacing: 0.1em; font-weight: 600; }
   h2 { letter-spacing: -0.03em; }
+
+  /* ---------- Pulido: Overpass en títulos y cifras, sin mayúsculas espaciadas ---------- */
+  h1, h2, .pc-titulo, .pc-cuenta, .pc-dias b, .placa b { font-family: var(--fuente-vial); }
+  h1, h2 { letter-spacing: -0.015em; line-height: 1.04; }
+  .hero h1 { letter-spacing: -0.025em; line-height: 0.98; }
+  .placa b { letter-spacing: 0.02em; }
+  .columna h3, .pieza .grupo, .grupo-docs h3, .titulo-tecnica, footer h3 { text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+
   /* ---------- Portada animada con el scroll ---------- */
   .portada { display: none; }
   .js .portada { display: block; position: relative; height: 560vh; padding: 0; background: var(--navy); color: var(--blanco); }
@@ -534,9 +544,9 @@
   .pc-gancho { position: absolute; left: 50%; top: 0; width: 2px; background: #3a4d66; transform: translateX(-50%); }
   .pc-carga { position: absolute; left: 50%; top: 0; width: 140px; height: 176px; margin-left: -70px; border-radius: 20px; background: linear-gradient(160deg, #1f3347, var(--navy-2)); border: 1px solid var(--navy-linea); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; will-change: transform; }
   .pc-carga .icono { width: 56px; height: 56px; stroke: var(--menta); }
-  .pc-carga span { font-size: 0.7rem; letter-spacing: 0.12em; color: var(--texto-oscuro-2); }
+  .pc-carga span { font-size: 0.7rem; letter-spacing: 0.08em; color: var(--texto-oscuro-2); }
   .pc-marca { position: absolute; left: 0; right: 0; top: 46%; text-align: center; opacity: 0; padding-inline: 20px; }
-  .pc-titulo { font-size: clamp(2.8rem, 13vw, 6.5rem); font-weight: 900; letter-spacing: -0.045em; line-height: 1; color: var(--blanco) !important; }
+  .pc-titulo { font-size: clamp(2.8rem, 13vw, 6.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: var(--blanco) !important; }
   .pc-titulo em { font-style: normal; color: var(--menta); }
   .pc-marca p + p { margin-top: 10px; font-size: clamp(0.95rem, 3.6vw, 1.25rem); }
   /* 2 · ruta */
@@ -544,20 +554,20 @@
   .pc-ruta { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: #0c141c; border-top: 2px solid var(--navy-linea); overflow: hidden; }
   .pc-rayas { position: absolute; top: 48%; left: 0; width: 200%; height: 6px; background: repeating-linear-gradient(90deg, #476079 0 60px, transparent 60px 140px); will-change: transform; }
   .pc-auto { position: absolute; left: 50%; bottom: calc(34% - 6px); width: min(330px, 78vw); transform: translateX(-50%); }
-  .pc-nota { position: absolute; left: 0; right: 0; bottom: 20%; text-align: center; font-size: 0.72rem; letter-spacing: 0.14em; }
+  .pc-nota { position: absolute; left: 0; right: 0; bottom: 20%; text-align: center; font-size: 0.85rem; }
   /* 3 · torre */
   .pc-torre { position: absolute; left: 50%; bottom: 9%; width: min(320px, 80vw); height: 58%; transform: translateX(-50%); }
   .pc-doc { position: absolute; left: 0; right: 0; height: 15.5%; border-radius: 14px; background: linear-gradient(90deg, #1a2b3c, #203549); border: 1px solid #2f4760; display: flex; align-items: center; gap: 12px; padding-inline: 14px; font-size: 0.92rem; font-weight: 600; color: var(--blanco); opacity: 0; will-change: transform, opacity; }
   .pc-doc .icono { width: 28px; height: 28px; padding: 5px; border-radius: 8px; background: var(--petroleo); stroke: var(--menta); flex: none; }
-  .pc-doc small { margin-left: auto; font-size: 0.68rem; font-weight: 700; color: var(--menta); letter-spacing: 0.06em; }
+  .pc-doc small { margin-left: auto; font-size: 0.8rem; font-weight: 600; color: var(--menta); }
   .pc-cuenta { position: absolute; right: clamp(20px, 6vw, 72px); top: 28%; text-align: right; font-size: clamp(2.8rem, 12vw, 5.5rem); font-weight: 900; color: var(--menta); line-height: 1; font-variant-numeric: tabular-nums; }
-  .pc-cuenta small { display: block; font-size: 0.7rem; letter-spacing: 0.14em; color: var(--texto-oscuro-2); font-weight: 600; margin-top: 6px; }
+  .pc-cuenta small { display: block; font-size: 0.9rem; color: var(--texto-oscuro-2); font-weight: 600; margin-top: 6px; }
   /* 4 · avisos */
   .pc-anillo { position: absolute; left: 50%; top: 55%; width: min(240px, 60vw, 34svh); height: min(240px, 60vw, 34svh); transform: translate(-50%, -50%); }
   .pc-anillo svg { width: 100%; height: 100%; transform: rotate(-90deg); }
   .pc-dias { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
   .pc-dias b { font-size: clamp(3.4rem, 15vw, 5.2rem); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
-  .pc-dias span { font-size: 0.68rem; letter-spacing: 0.14em; color: var(--texto-oscuro-2); }
+  .pc-dias span { font-size: 0.85rem; color: var(--texto-oscuro-2); }
   .pc-aviso { position: absolute; left: 50%; bottom: 4%; width: min(330px, 86vw); transform: translateX(-50%); background: var(--navy-2); border: 1px solid var(--navy-linea); border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; font-size: 0.85rem; opacity: 0; will-change: transform, opacity; }
   .pc-aviso .icono { width: 26px; height: 26px; stroke: var(--menta); flex: none; }
   .pc-aviso b { display: block; color: var(--blanco); font-size: 0.92rem; }
@@ -656,20 +666,20 @@
           <g id="pc-r1"><circle cx="76" cy="98" r="22" fill="#101923" stroke="#7FD1BD" stroke-width="3"/><path d="M76 82v32M60 98h32M65 87l22 22M87 87l-22 22" stroke="#7FD1BD" stroke-width="2"/></g>
           <g id="pc-r2"><circle cx="252" cy="98" r="22" fill="#101923" stroke="#7FD1BD" stroke-width="3"/><path d="M252 82v32M236 98h32M241 87l22 22M263 87l-22 22" stroke="#7FD1BD" stroke-width="2"/></g>
         </svg>
-        <p class="pc-nota">VEHÍCULO DE EJEMPLO</p>
+        <p class="pc-nota">Vehículo de ejemplo</p>
         <div class="pc-texto" id="pt2"><span class="etiqueta">Control en ruta</span><h2>Todo a la mano cuando te lo piden.</h2><p>Sin buscar papeles ni fotos en la galería.</p></div>
       </div>
 
       <div class="pc-cap" id="pc3">
         <div class="pc-texto" id="pt3"><span class="etiqueta">Documentación</span><h2>Seis documentos.<br>Un solo lugar.</h2></div>
-        <div class="pc-cuenta"><span id="pc-n">0</span><small>DOCUMENTOS</small></div>
+        <div class="pc-cuenta"><span id="pc-n">0</span><small>documentos</small></div>
         <div class="pc-torre" id="pc-torre">
-          <div class="pc-doc"><svg class="icono"><use href="#i-licencia"/></svg>Cédula de identidad<small>VIGENTE</small></div>
-          <div class="pc-doc"><svg class="icono"><use href="#i-licencia"/></svg>Licencia de conducir<small>VIGENTE</small></div>
-          <div class="pc-doc"><svg class="icono"><use href="#i-archivo"/></svg>Padrón del vehículo<small>VIGENTE</small></div>
-          <div class="pc-doc"><svg class="icono"><use href="#i-escudo"/></svg>SOAP<small>VIGENTE</small></div>
-          <div class="pc-doc"><svg class="icono"><use href="#i-certificado"/></svg>Revisión técnica<small>VIGENTE</small></div>
-          <div class="pc-doc"><svg class="icono"><use href="#i-recibo"/></svg>Permiso de circulación<small>VIGENTE</small></div>
+          <div class="pc-doc"><svg class="icono"><use href="#i-licencia"/></svg>Cédula de identidad<small>Vigente</small></div>
+          <div class="pc-doc"><svg class="icono"><use href="#i-licencia"/></svg>Licencia de conducir<small>Vigente</small></div>
+          <div class="pc-doc"><svg class="icono"><use href="#i-archivo"/></svg>Padrón del vehículo<small>Vigente</small></div>
+          <div class="pc-doc"><svg class="icono"><use href="#i-escudo"/></svg>SOAP<small>Vigente</small></div>
+          <div class="pc-doc"><svg class="icono"><use href="#i-certificado"/></svg>Revisión técnica<small>Vigente</small></div>
+          <div class="pc-doc"><svg class="icono"><use href="#i-recibo"/></svg>Permiso de circulación<small>Vigente</small></div>
         </div>
       </div>
 
@@ -677,9 +687,9 @@
         <div class="pc-texto" id="pt4"><span class="etiqueta">Avisos de vencimiento</span><h2>Te avisamos antes de que venza.</h2></div>
         <div class="pc-anillo">
           <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#26364a" stroke-width="6"/><circle id="pc-arco" cx="50" cy="50" r="44" fill="none" stroke="#7FD1BD" stroke-width="6" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg>
-          <div class="pc-dias"><div><b id="pc-dias">30</b><br><span>DÍAS PARA SU VENCIMIENTO</span></div></div>
+          <div class="pc-dias"><div><b id="pc-dias">30</b><br><span>días para que venza</span></div></div>
         </div>
-        <div class="pc-aviso" id="pc-aviso"><svg class="icono"><use href="#i-campana"/></svg><div><b>Revisión técnica</b><span>Vence en 30 días · agéndala</span></div></div>
+        <div class="pc-aviso" id="pc-aviso"><svg class="icono"><use href="#i-campana"/></svg><div><b>Revisión técnica</b><span>Vence en 30 días. Agéndala.</span></div></div>
       </div>
 
       <div class="pc-cap" id="pc5">
@@ -914,7 +924,7 @@
             <p>Faltan 9.600 km desde el último kilometraje registrado (85.400 km).</p>
           </li>
           <li class="hito">
-            <time datetime="2026-03-12">12 mar 2026 · 85.400 km</time>
+            <time datetime="2026-03-12">12 mar 2026, 85.400 km</time>
             <b>Aceite de motor y filtros</b>
             <ul class="detalle-hito">
               <li><svg class="icono" aria-hidden="true"><use href="#i-llave"/></svg>Taller de ejemplo</li>
@@ -924,7 +934,7 @@
             <p class="nota-hito">«Próximo cambio a los 95.000 km»</p>
           </li>
           <li class="hito">
-            <time datetime="2025-10-20">20 oct 2025 · 78.100 km</time>
+            <time datetime="2025-10-20">20 oct 2025, 78.100 km</time>
             <b>Pastillas de freno delanteras</b>
             <ul class="detalle-hito">
               <li><svg class="icono" aria-hidden="true"><use href="#i-llave"/></svg>Taller de ejemplo</li>
@@ -1065,7 +1075,7 @@
         </div>
         <div class="nota-legal">
           <p><b>Antes de dejar los papeles en la casa.</b> En 2013 Contraloría confirmó que el permiso de circulación y el SOAP se pueden mostrar en formato digital, siempre que el documento electrónico tenga firma electrónica avanzada. Carabineros dice que el formato digital se acepta, pero recomienda llevar también los documentos físicos. DrivePass no es una app oficial y no reemplaza esos documentos.</p>
-          <p class="fuentes-legales">Fuentes: <a href="https://www.eldinamo.cl/tech/2013/11/22/contraloria-autoriza-a-conductores-a-mostrar-permiso-de-circulacion-a-traves-de-moviles/" rel="noopener">El Dínamo, 2013</a> · <a href="https://www.24horas.cl/te-sirve/permiso-de-circulacion-2025-documento-impreso-digital" rel="noopener">24 Horas, 2025</a>. La licencia de conducir solo vale en digital desde la app oficial de CONASET.</p>
+          <p class="fuentes-legales">Fuentes: <a href="https://www.eldinamo.cl/tech/2013/11/22/contraloria-autoriza-a-conductores-a-mostrar-permiso-de-circulacion-a-traves-de-moviles/" rel="noopener">El Dínamo, 2013</a> y <a href="https://www.24horas.cl/te-sirve/permiso-de-circulacion-2025-documento-impreso-digital" rel="noopener">24 Horas, 2025</a>. La licencia de conducir solo vale en digital desde la app oficial de CONASET.</p>
           <p>Las reglas pueden cambiar y cada fiscalizador decide. Si tienes dudas, lleva también los documentos físicos. DrivePass es un proyecto personal: úsalo con criterio, haz respaldos y descárgalo solo desde esta página.</p>
         </div>
       </div>
@@ -1124,7 +1134,7 @@
     </div>
     <div class="abajo">
       <span>© <span id="anio">2026</span> DrivePass. Hecho en Chile.</span>
-      <span>by DDI Chile</span>
+      <span>Un proyecto de <a href="https://www.diceasa.cl/productos/drivepass/" rel="noopener">Diceasa</a></span>
       <span>No es una app oficial del Estado de Chile.</span>
     </div>
   </div>
